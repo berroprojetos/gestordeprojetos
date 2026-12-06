@@ -703,7 +703,7 @@
       </section>
     </div>
   </main>
-    <div class="rodape"><span><b>GESTOR DE PROJETOS</b> · PRESTAÇÃO DE CONTAS</span><span>Dados gravados na planilha Google · documentos no Google Drive · <span title="Versão da tela">v2026.11.21-d</span></span></div>
+    <div class="rodape"><span><b>GESTOR DE PROJETOS</b> · PRESTAÇÃO DE CONTAS</span><span>Dados gravados na planilha Google · documentos no Google Drive · <span title="Versão da tela">v2026.12.06-a</span></span></div>
   </div>
 </section>
 
@@ -3243,7 +3243,7 @@ ${n(r.rendimentos) ? `<p style="margin:10px 0 0;color:#5b6770">Rendimentos de ap
         <td>${mesExt(x.competencia_mes)}</td>
         <td class="num"><b>${brl(x.valor_previsto)}</b></td>
         <td style="white-space:nowrap">${x.vencimento ? dataBr(x.vencimento) : '—'}</td>
-        <td><span class="st ${stClasse(x.status)}">${esc(x.status)}</span></td>
+        <td><span class="st ${stClasse(x.status)}">${esc(x.status)}</span>${x.pagamento && x.pagamento.url && !(x.nf && x.nf.url) ? '<br><span class="st amarelo" title="Comprovante anexado, falta a nota fiscal para a conferência">falta NF</span>' : ''}</td>
         <td>${x.nf && x.nf.url ? `<a href="${esc(x.nf.url)}" target="_blank" rel="noopener">📄 ${x.nf.numero ? 'nº ' + esc(x.nf.numero) : 'abrir'}</a>${x.nf.divergencias ? ' <span title="' + esc(x.nf.divergencias) + '">⚠️</span>' : ''}` : '—'}</td>
         <td>${x.pagamento && x.pagamento.url ? `<a href="${esc(x.pagamento.url)}" target="_blank" rel="noopener">🧾 ${x.pagamento.data_pagamento ? dataBr(x.pagamento.data_pagamento) : 'abrir'}</a>` : '—'}${x.pagamento && x.pagamento.conciliado === true ? ' <span title="Conciliado com o extrato bancário">🏦</span>' : ''}</td>
         <td>${x.dados_sit_ok ? '<span class="st verde">✓ completos</span>' : (x.pagamento ? '<span class="st amarelo">a preencher</span>' : '—')}</td>
@@ -3417,11 +3417,11 @@ ${n(r.rendimentos) ? `<p style="margin:10px 0 0;color:#5b6770">Rendimentos de ap
       </div><div class="msg" id="msgNF"></div>`);
 
     let corpoPg;
-    if (!temNF) corpoPg = '<div class="aviso">Disponível depois que a nota fiscal for anexada.</div>';
-    else if (!pode('pagamentos', 'editar')) corpoPg = temComp ? `<div class="sucesso">Comprovante anexado · <a href="${esc(pg.url)}" target="_blank" rel="noopener">abrir arquivo</a></div>` : '<div class="aviso">Ainda sem comprovante.</div>';
+    if (!pode('pagamentos', 'editar')) corpoPg = temComp ? `<div class="sucesso">Comprovante anexado · <a href="${esc(pg.url)}" target="_blank" rel="noopener">abrir arquivo</a></div>` : '<div class="aviso">Ainda sem comprovante.</div>';
     else if (!liberada && !ctxParc.pode_lancar_direto) corpoPg = '<div class="aviso">Aguardando a liberação do lote para pagamento.</div>';
     else corpoPg = `
       ${temComp ? `<div class="sucesso">Comprovante anexado · <a href="${esc(pg.url)}" target="_blank" rel="noopener">abrir arquivo</a></div>` : ''}
+      ${!temNF ? '<div class="aviso">A nota fiscal ainda não foi anexada. Você pode anexar o comprovante mesmo assim; a conferência abre quando a nota chegar.</div>' : ''}
       ${!liberada ? '<div class="aviso">Parcela ainda não liberada. Como prestação de contas, você pode anexar mesmo assim (ex.: meses que já foram pagos).</div>' : ''}
       <div class="linha-form ed-pag" style="margin-top:10px">
         <div style="grid-column:span 2"><label for="up_comp">${temComp ? 'Trocar comprovante' : 'Comprovante de pagamento'}</label><input id="up_comp" type="file"></div>
@@ -3433,7 +3433,7 @@ ${n(r.rendimentos) ? `<p style="margin:10px 0 0;color:#5b6770">Rendimentos de ap
     let blocoSit = '';
     if (ctxParc.pode_conferir) {
       const corpoSit = !(temNF && temComp)
-        ? '<div class="aviso">A conferência fica disponível depois que a nota e o comprovante forem anexados.</div>'
+        ? `<div class="aviso">A conferência abre quando a parcela tiver a nota e o comprovante. ${!temNF && !temComp ? 'Faltam os dois.' : !temNF ? '<b>Falta a nota fiscal.</b>' : '<b>Falta o comprovante de pagamento.</b>'}</div>`
         : `${nf.divergencias ? `<div class="aviso">⚠️ ${esc(nf.divergencias)}</div>` : ''}
         <p class="dica">Confira os documentos e preencha os campos exigidos no SIT. ${x.primeiro_pagamento === true ? '<b>1º pagamento:</b> no SIT vai junto com cotações + NF + comprovante.' : ''}</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
@@ -3495,7 +3495,7 @@ ${n(r.rendimentos) ? `<p style="margin:10px 0 0;color:#5b6770">Rendimentos de ap
 
     const b = [];
     if (i < idxSt('NF recebida') && x.contratado_email) b.push('<button class="btn-sec ed-pag" id="pAcPedir">✉️ Pedir NF por e-mail</button>');
-    if (temNF && i < idxSt('Liberada para pagamento')) b.push('<button class="btn-sec ed-pag" id="pAcLiberar">✓ Liberar para pagamento</button>');
+    if (i < idxSt('Liberada para pagamento') && (temNF || i >= idxSt('NF solicitada'))) b.push(`<button class="btn-sec ed-pag" id="pAcLiberar">✓ Liberar para pagamento${temNF ? '' : ' (sem NF)'}</button>`);
     if (ctxParc.pode_conferir && ['Lançada no SIT', 'Conferida', 'Liberada para pagamento', 'NF solicitada'].includes(x.status)) b.push('<button class="btn-link" id="pAcVoltar">↩ Voltar uma etapa</button>');
     $('rodapeParc').innerHTML = `<div class="msg" id="msgParc"></div>${b.join('')}<button class="btn-sec" data-fechar-parc>Fechar</button>`;
 
@@ -3512,7 +3512,10 @@ ${n(r.rendimentos) ? `<p style="margin:10px 0 0;color:#5b6770">Rendimentos de ap
       });
     }
     on('pAcPedir', () => acaoParc('solicitarNFs', { ids: [x.id_parcela], mes: $('pagMes').value || hojeYM(), id_projeto: x.id_projeto }, 'Pedido de NF enviado ✓'));
-    on('pAcLiberar', () => acaoParc('liberarParcelas', { ids: [x.id_parcela] }, 'Liberada para pagamento ✓'));
+    on('pAcLiberar', () => {
+      if (!temNF && !confirm('Esta parcela ainda não tem nota fiscal. Liberar para pagamento mesmo assim?\n\nA conferência só abre quando a nota for anexada.')) return;
+      acaoParc('liberarParcelas', { ids: [x.id_parcela], sem_nf: !temNF }, 'Liberada para pagamento ✓');
+    });
     on('pAcVoltar', () => acaoParc('voltarEtapaParcela', { id_parcela: x.id_parcela }, 'Etapa desfeita'));
     on('pAcExcluir', async () => {
       if (!confirm(`Excluir a NF e o pagamento lançados nesta parcela (${x.contratado}, ${mesExt(x.competencia_mes)})?\n\nA parcela volta para "Prevista". O arquivo continua na pasta do Drive.`)) return;
@@ -3564,7 +3567,7 @@ ${n(r.rendimentos) ? `<p style="margin:10px 0 0;color:#5b6770">Rendimentos de ap
     try {
       const f = $('up_nf').files[0]; if (!f) throw new Error('Selecione o arquivo da nota.');
       await api('anexarNF', { id_parcela: parcAtual.id_parcela, arquivo: await lerArquivo(f) }, { tambem: [ctxParc.leitura()] });
-      toast('Nota fiscal anexada ✓'); await atualizarParcAberta();
+      toast('Nota fiscal anexada ✓'); await atualizarParcAberta(); focarConferencia();
     } catch (err) { msg('msgNF', err.message); btn.disabled = false; }
   }
 
@@ -3573,8 +3576,16 @@ ${n(r.rendimentos) ? `<p style="margin:10px 0 0;color:#5b6770">Rendimentos de ap
     try {
       const f = $('up_comp').files[0]; if (!f) throw new Error('Selecione o arquivo do comprovante.');
       await api('anexarComprovante', { id_parcela: parcAtual.id_parcela, arquivo: await lerArquivo(f), data_pagamento: $('comp_data').value }, { tambem: [ctxParc.leitura()] });
-      toast('Comprovante anexado ✓'); await atualizarParcAberta();
+      toast('Comprovante anexado ✓'); await atualizarParcAberta(); focarConferencia();
     } catch (err) { msg('msgPG', err.message); btn.disabled = false; }
+  }
+
+  /** Quando a parcela passa a ter nota + comprovante, leva direto para a conferência (bloco ③). */
+  function focarConferencia() {
+    const x = parcAtual;
+    if (!x || !(x.nf && x.nf.url) || !(x.pagamento && x.pagamento.url) || !$('nf_numero')) return;
+    toast('Nota e comprovante anexados: confira os dados do SIT.');
+    setTimeout(() => { $('nf_numero').scrollIntoView({ behavior: 'smooth', block: 'center' }); $('nf_numero').focus({ preventScroll: true }); }, 150);
   }
 
   async function salvarSIT(e, marcar) {
