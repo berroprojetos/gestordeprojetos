@@ -628,6 +628,7 @@
         <button class="aba" role="tab" data-aba="cotacoes" aria-selected="false">Cotações</button>
         <button class="aba" role="tab" data-aba="contratacoes" aria-selected="false">Contratações</button>
         <button class="aba" role="tab" data-aba="execucoes" aria-selected="false">Execuções (por demanda)</button>
+        <button class="aba" role="tab" data-aba="fechamento" aria-selected="false">Fechamento mensal</button>
       </div>
 
       <!-- Aba: dados gerais -->
@@ -701,9 +702,26 @@
           <div style="display:flex;align-items:end"><button type="button" class="btn-link" id="fx_limpar">ver tudo</button></div></div>
         <div id="painelExec"><div class="vazio">Carregando…</div></div>
       </section>
+
+      <!-- Aba: fechamento mensal (documentos do mês para a contabilidade) -->
+      <section class="painel oculto" id="abaFechamento" role="tabpanel">
+        <div class="titulo-linha">
+          <h2 style="font-size:16px">Fechamento mensal</h2>
+          <div class="acoes-lote"><label for="fc_ano" style="margin:0 6px 0 0;align-self:center">Ano</label><select id="fc_ano" style="width:auto"></select></div>
+        </div>
+        <p class="dica" style="margin-top:0">Junta num arquivo <b>.zip</b> o <b>extrato bancário</b> do mês (conta corrente, poupança e Rende Fácil anexados em Extratos) e as <b>notas fiscais</b> e <b>comprovantes</b> dos pagamentos feitos no mês (pela data do pagamento).
+          Use <b>Exportar</b> para baixar ou <b>Enviar por e-mail</b> para mandar à contabilidade.</p>
+        <div class="linha-form" style="margin-bottom:6px">
+          <div style="grid-column:span 2"><label for="fc_emails">E-mail(s) da contabilidade</label><input id="fc_emails" placeholder="contabilidade@exemplo.com.br, outro@exemplo.com.br"></div>
+          <div style="display:flex;align-items:end"><button class="btn-sec" id="fc_salvar" style="width:100%">Salvar e-mails</button></div>
+        </div>
+        <p class="dica" style="margin-top:0">Separe vários e-mails por vírgula. Eles ficam salvos no projeto.</p>
+        <div class="msg" id="msgFech"></div>
+        <div id="painelFech"><div class="vazio">Carregando…</div></div>
+      </section>
     </div>
   </main>
-    <div class="rodape"><span><b>GESTOR DE PROJETOS</b> · PRESTAÇÃO DE CONTAS</span><span>Dados gravados na planilha Google · documentos no Google Drive · <span title="Versão da tela">v2026.12.06-a</span></span></div>
+    <div class="rodape"><span><b>GESTOR DE PROJETOS</b> · PRESTAÇÃO DE CONTAS</span><span>Dados gravados na planilha Google · documentos no Google Drive · <span title="Versão da tela">v2026.12.06-b</span></span></div>
   </div>
 </section>
 
@@ -1769,6 +1787,7 @@
     document.querySelector('[data-aba="contratacoes"]').classList.toggle('oculto', novo);
     document.querySelector('[data-aba="cotacoes"]').classList.toggle('oculto', novo);
     document.querySelector('[data-aba="execucoes"]').classList.toggle('oculto', novo);
+    document.querySelector('[data-aba="fechamento"]').classList.toggle('oculto', novo);
     renderResumo(); renderFormProjeto(); renderRubricas(); renderContratacoes(); renderCotacoes();
   }
 
@@ -1863,7 +1882,9 @@
     $('abaContratacoes').classList.toggle('oculto', nome !== 'contratacoes');
     $('abaCotacoes').classList.toggle('oculto', nome !== 'cotacoes');
     $('abaExecucoes').classList.toggle('oculto', nome !== 'execucoes');
+    $('abaFechamento').classList.toggle('oculto', nome !== 'fechamento');
     if (nome === 'execucoes') carregarExecucoes();
+    if (nome === 'fechamento') carregarFechamento();
     if (atual && atual.projeto && atual.projeto.id_projeto) gravarRota('projeto/' + atual.projeto.id_projeto + '/' + nome);
   }
   document.querySelectorAll('.aba').forEach(a => a.addEventListener('click', () => trocarAba(a.dataset.aba)));
@@ -5493,6 +5514,77 @@ ${n(r.rendimentos) ? `<p style="margin:10px 0 0;color:#5b6770">Rendimentos de ap
   // ---------- EXECUÇÕES POR DEMANDA (palestras): vários prestadores na mesma rubrica
   let execDados = null, execEditando = null, faDados = null, faProjeto = '';
   const unidadeTxt = (q, un) => `${numBr(q)} ${un || 'palestra'}${Number(q) === 1 ? '' : 's'}`;
+  // ---------- fechamento mensal (extrato + notas + comprovantes do mês → .zip / e-mail para a contabilidade)
+  let fechDados = null;
+  async function carregarFechamento(ano) {
+    if (!atual || !atual.projeto || !atual.projeto.id_projeto) return;
+    const id = atual.projeto.id_projeto;
+    ano = ano || (fechDados && fechDados.projeto.id_projeto === id ? fechDados.ano : String(new Date().getFullYear()));
+    if (!fechDados || fechDados.projeto.id_projeto !== id) { $('painelFech').innerHTML = '<div class="vazio">Carregando…</div>'; $('fc_emails').value = ''; }
+    msg('msgFech', '');
+    try {
+      await apiRapida('obterFechamento', { id_projeto: id, ano }, d => { if (atual && atual.projeto.id_projeto === id) { fechDados = d; renderFechamento(); } });
+    } catch (err) { $('painelFech').innerHTML = `<div class="vazio">${esc(err.message)}</div>`; }
+  }
+  function renderFechamento() {
+    const d = fechDados; if (!d) return;
+    $('fc_ano').innerHTML = d.anos.concat(d.anos.includes(d.ano) ? [] : [d.ano]).sort().reverse().map(a => `<option ${a === d.ano ? 'selected' : ''}>${a}</option>`).join('');
+    if (document.activeElement !== $('fc_emails')) $('fc_emails').value = d.emails || '';
+    $('fc_emails').disabled = !d.pode_enviar; $('fc_salvar').classList.toggle('oculto', !d.pode_enviar);
+    const num = (n, rot) => n ? `<b>${n}</b> ${rot}` : '<span style="color:var(--suave)">—</span>';
+    $('painelFech').innerHTML = `<div class="tabela-wrap"><table>
+      <thead><tr><th>Mês</th><th>Extratos</th><th>Notas fiscais</th><th>Comprovantes</th><th>Último envio</th><th></th></tr></thead>
+      <tbody>${d.meses.map(m => {
+        const tem = m.extratos + m.notas + m.comprovantes > 0;
+        const env = m.enviado ? `<small>${esc(String(m.enviado.em).split(' ').map((p, i) => i ? p : dataBr(p)).join(' às '))}<br>para ${esc(m.enviado.para)}</small>` : '<span style="color:var(--suave)">—</span>';
+        return `<tr${m.futuro ? ' style="opacity:.5"' : ''}>
+          <td style="white-space:nowrap"><b>${mesExt(m.mes)}</b></td>
+          <td>${m.extratos ? num(m.extratos, 'arquivo(s)') : (m.futuro || (m.antes && !tem) ? '<span style="color:var(--suave)">—</span>' : '<span class="st amarelo">falta extrato</span>')}</td>
+          <td>${num(m.notas, '')}${m.sem_nf ? `<br><small style="color:var(--alerta)">⚠️ ${m.sem_nf} pagamento(s) sem NF</small>` : ''}</td>
+          <td>${num(m.comprovantes, '')}</td>
+          <td>${env}</td>
+          <td style="white-space:nowrap">${tem ? `<button class="btn-sec" data-fc-exp="${m.mes}">⬇ Exportar</button>
+            ${d.pode_enviar ? `<button class="btn" data-fc-env="${m.mes}">✉️ ${m.enviado ? 'Reenviar' : 'Enviar por e-mail'}</button>` : ''}` : ''}</td>
+        </tr>`;
+      }).join('')}</tbody></table></div>`;
+    $('painelFech').querySelectorAll('[data-fc-exp]').forEach(b => b.addEventListener('click', () => exportarFechamento(b.dataset.fcExp, b)));
+    $('painelFech').querySelectorAll('[data-fc-env]').forEach(b => b.addEventListener('click', () => enviarFechamento(b.dataset.fcEnv, b)));
+  }
+  async function exportarFechamento(mes, bt) {
+    const txt = bt.textContent; bt.disabled = true; bt.textContent = 'Juntando…';
+    try {
+      const r = await api('baixarFechamento', { id_projeto: fechDados.projeto.id_projeto, mes });
+      const bin = atob(r.base64), u8 = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+      const el = document.createElement('a'); el.href = URL.createObjectURL(new Blob([u8], { type: 'application/zip' })); el.download = r.nome;
+      document.body.appendChild(el); el.click(); el.remove(); setTimeout(() => URL.revokeObjectURL(el.href), 5000);
+      toast(`${r.qtd} arquivo(s) exportado(s)` + (r.falhas.length ? ` · ${r.falhas.length} não abriu(ram) no Drive` : ''));
+      if (r.sem_nf && r.sem_nf.length) msg('msgFech', `Atenção: pagamento(s) de ${mesExt(mes)} ainda sem nota fiscal: ${r.sem_nf.join('; ')}.`);
+    } catch (err) { msg('msgFech', err.message); }
+    bt.disabled = false; bt.textContent = txt;
+  }
+  async function enviarFechamento(mes, bt) {
+    const emails = $('fc_emails').value.trim();
+    if (!emails) { msg('msgFech', 'Informe o e-mail da contabilidade.'); $('fc_emails').focus(); return; }
+    const m = fechDados.meses.find(x => x.mes === mes) || {};
+    const extra = (m.sem_nf ? `\n\n⚠️ ${m.sem_nf} pagamento(s) do mês ainda sem nota fiscal — só o comprovante vai.` : '') + (!m.extratos ? '\n\n⚠️ O extrato do mês ainda não foi anexado.' : '');
+    if (!confirm(`Enviar os documentos de ${mesExt(mes)} para:\n${emails}${extra}`)) return;
+    const txt = bt.textContent; bt.disabled = true; bt.textContent = 'Enviando…';
+    try {
+      const r = await api('enviarFechamento', { id_projeto: fechDados.projeto.id_projeto, mes, emails });
+      fechDados = r; renderFechamento();
+      toast(`E-mail enviado com ${r.enviado.qtd} arquivo(s) ✓`);
+      msg('msgFech', `Enviado para ${r.enviado.para}.` + (r.enviado.falhas.length ? ` ${r.enviado.falhas.length} arquivo(s) não abriram no Drive e ficaram de fora: ${r.enviado.falhas.join('; ')}.` : ''), 'ok');
+    } catch (err) { msg('msgFech', err.message); bt.disabled = false; bt.textContent = txt; }
+  }
+  $('fc_ano').addEventListener('change', () => carregarFechamento($('fc_ano').value));
+  $('fc_salvar').addEventListener('click', async () => {
+    if (!fechDados) return;
+    msg('msgFech', 'Salvando…', 'ok');
+    try { fechDados = await api('salvarEmailsContabilidade', { id_projeto: fechDados.projeto.id_projeto, emails: $('fc_emails').value, ano: fechDados.ano }); renderFechamento(); msg('msgFech', 'E-mails salvos ✓', 'ok'); }
+    catch (err) { msg('msgFech', err.message); }
+  });
+
   async function carregarExecucoes() {
     if (!atual || !atual.projeto || !atual.projeto.id_projeto) return;
     const id = atual.projeto.id_projeto;
