@@ -165,7 +165,8 @@
   .cab-projeto h2 { font-size: 30px; margin: 10px 0 6px; letter-spacing: -.02em; line-height: 1.15; font-weight: 800; }
   .cab-projeto .inst { color: var(--suave); font-size: 14px; }
   .resumo { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin-bottom: 26px; }
-  .ext-cel.ext-sobre { outline: 2px dashed var(--primaria, #1f3b57); outline-offset: -4px; background: rgba(31,59,87,.05); }
+  .st.vermelho { background: var(--erro-fundo); color: var(--erro); }
+  .fis-cel.ext-sobre, .ext-cel.ext-sobre { outline: 2px dashed var(--primaria, #1f3b57); outline-offset: -4px; background: rgba(31,59,87,.05); }
   .kpi { background: var(--card); border: 1px solid var(--borda); border-radius: var(--raio); padding: 16px 18px; box-shadow: var(--sombra); }
   .kpi span { display: block; font-size: 12px; color: var(--suave); margin-bottom: 8px; font-weight: 500; }
   .kpi strong { font-size: 22px; letter-spacing: -.02em; }
@@ -396,6 +397,7 @@
       <a class="nav-item" id="btnInstituicoes" href="#instituicoes"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6M9 11h.01M15 11h.01"/></svg>Instituições</a>
       <a class="nav-item" id="navPagamentos" href="#pagamentos"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/></svg>Pagamentos</a>
       <a class="nav-item" id="navSit" href="#sit"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>Prestação SIT</a>
+      <a class="nav-item" id="navFis" href="#fisica"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h4"/><path d="M15 2v4M9 2v4"/></svg>Prestação física</a>
       <a class="nav-item" id="navExt" href="#extratos"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>Extratos</a>
       <a class="nav-item oculto" id="navForn" href="#fornecedores"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>Fornecedores</a>
       <a class="nav-item oculto" id="navConfig" href="#config"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Configurações</a>
@@ -506,6 +508,29 @@
       </section>
     </div>
 
+    <!-- Prestação de contas física (relatórios enviados ao órgão) -->
+    <div id="viewFis" class="oculto">
+      <div class="pagina-cab">
+        <div>
+          <p class="sobretitulo">Relatórios de execução física</p>
+          <h1>Prestação física</h1>
+          <p class="subtitulo" id="fisSub">Escolha o projeto.</p>
+        </div>
+        <div class="pag-filtros">
+          <div><label for="fisProjeto">Projeto</label><select id="fisProjeto"></select></div>
+          <div><label for="fisAno">Ano</label><select id="fisAno"></select></div>
+        </div>
+      </div>
+      <div class="resumo" id="fisResumo"></div>
+      <section class="painel">
+        <div class="titulo-linha"><h2 style="font-size:16px" id="fisTitulo">Períodos</h2></div>
+        <p class="dica" style="margin-top:0">Em cada período, anexe o <b>relatório</b> enviado ao órgão e o <b>print do e-mail de envio</b> (clique em Anexar ou arraste o arquivo para a célula) e clique em <b>Marcar como enviada</b>.
+          O vencimento é o <b>último dia útil</b> do período. Se passar do vencimento sem ser marcada como enviada, o sistema avisa por e-mail.</p>
+        <div class="msg" id="msgFis"></div>
+        <div id="fisTabela"><div class="vazio">Carregando…</div></div>
+      </section>
+    </div>
+
     <!-- Extratos bancários e conciliação -->
     <div id="viewExt" class="oculto">
       <div class="pagina-cab">
@@ -586,14 +611,27 @@
         <button class="aba" data-cfg="usuarios" aria-selected="true">Usuários e permissões</button>
         <button class="aba" data-cfg="projetos" aria-selected="false">Projetos por instituição</button>
         <button class="aba" data-cfg="listas" aria-selected="false">Listas (tipos e classificações)</button>
+        <button class="aba" data-cfg="fisica" aria-selected="false">Prestação física</button>
       </div>
       <section class="painel" id="cfgUsuarios">
-        <div class="titulo-linha"><h2 style="font-size:16px">Usuários</h2><div class="acoes-lote"><button class="btn-sec" id="btnSyncDrive" title="Libera o acesso aos arquivos (notas, comprovantes, contratos) no Google Drive para todos os usuários ativos">🔑 Liberar Drive para todos</button><button class="btn" id="btnNovoUsuario">+ Novo usuário</button></div></div>
+        <div class="titulo-linha"><h2 style="font-size:16px">Usuários</h2><div class="acoes-lote"><button class="btn-sec" id="btnSyncDrive" title="Compartilha a pasta do sistema só com a equipe interna e tira das pastas do Drive os usuários das instituições (eles abrem os arquivos pelo sistema)">🔒 Ajustar acesso ao Drive</button><button class="btn" id="btnNovoUsuario">+ Novo usuário</button></div></div>
         <div id="cfgListaUsuarios"><div class="vazio">Carregando…</div></div>
         <div class="secao"><h4>O que cada funcionalidade inclui</h4><div id="cfgAlcadas"></div></div>
       </section>
       <section class="painel oculto" id="cfgProjetos">
         <div id="cfgListaProjetos"><div class="vazio">Carregando…</div></div>
+      </section>
+      <section class="painel oculto" id="cfgFisica">
+        <p class="dica" style="margin-top:0">A frequência da prestação de contas física vem do <b>órgão do termo de fomento</b> (campo "Órgão" no cadastro do projeto).
+          Cadastre aqui cada órgão e a frequência: <b>Mensal</b>, <b>Bimestral</b> ou <b>Semestral</b>. Projetos de órgão sem frequência não aparecem na Prestação física.</p>
+        <div id="cfgFisTabela"><div class="vazio">Carregando…</div></div>
+        <div style="margin:8px 0 16px"><button class="btn-sec" id="cfgFisAdd" type="button">+ Adicionar órgão</button></div>
+        <div class="linha-form">
+          <div style="grid-column:span 2"><label for="cfgFisEmail">E-mail que recebe o aviso de atraso</label><input id="cfgFisEmail" placeholder="gestaoberroprojetos@gmail.com"></div>
+          <div style="display:flex;align-items:end"><button class="btn" id="cfgFisSalvar" style="width:100%">Salvar</button></div>
+        </div>
+        <div class="secao"><h4>Lembrete automático</h4><div id="cfgFisLembrete" class="dica"></div></div>
+        <div class="msg" id="msgCfgFis"></div>
       </section>
       <section class="painel oculto" id="cfgListas">
         <p class="dica" style="margin-top:0">Um item por linha. Estas listas aparecem para escolher no cadastro das rubricas (aba Orçamento).
@@ -721,7 +759,7 @@
       </section>
     </div>
   </main>
-    <div class="rodape"><span><b>GESTOR DE PROJETOS</b> · PRESTAÇÃO DE CONTAS</span><span>Dados gravados na planilha Google · documentos no Google Drive · <span title="Versão da tela">v2026.12.06-b</span></span></div>
+    <div class="rodape"><span><b>GESTOR DE PROJETOS</b> · PRESTAÇÃO DE CONTAS</span><span>Dados gravados na planilha Google · documentos no Google Drive · <span title="Versão da tela">v2026.12.08-a</span></span></div>
   </div>
 </section>
 
@@ -1264,6 +1302,38 @@
   const $ = id => document.getElementById(id);
   let usuario = null, instituicoes = [], atual = null, linhasColar = [];
 
+  // Quem não é da equipe interna não tem as pastas do Drive: links de arquivo do Drive abrem pelo sistema
+  // (o arquivo vem pela API, que confere a permissão) e links de pasta ficam bloqueados.
+  document.addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('a[href]');
+    if (!a || !usuario || usuario.drive_direto) return;
+    const href = a.getAttribute('href') || '';
+    if (/drive\.google\.com\/(drive\/)?(u\/\d+\/)?folders\//.test(href)) {
+      e.preventDefault(); e.stopPropagation();
+      alert('As pastas do Drive são só da equipe interna. Os arquivos abrem por aqui, pelo sistema.');
+      return;
+    }
+    const m = href.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]{10,})/) ||
+              href.match(/docs\.google\.com\/(?:document|spreadsheets|presentation)\/d\/([\w-]{10,})/);
+    if (!m) return;
+    e.preventDefault(); e.stopPropagation();
+    const baixar = a.hasAttribute('download') || /download|baixar/i.test(a.textContent || '');
+    const w = baixar ? null : window.open('', '_blank');
+    if (w) w.document.write('<p style="font-family:sans-serif;padding:24px">Abrindo o arquivo…</p>');
+    api('baixarArquivo', { id: m[1] }).then(r => {
+      const bin = atob(r.base64), u8 = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+      const url = URL.createObjectURL(new Blob([u8], { type: r.mime || 'application/pdf' }));
+      const podeVer = /pdf|image|text/.test(r.mime || '');
+      if (w && podeVer) w.location.href = url;
+      else {
+        if (w) w.close();
+        const l = document.createElement('a'); l.href = url; l.download = r.nome || 'arquivo'; document.body.appendChild(l); l.click(); l.remove();
+      }
+      setTimeout(() => URL.revokeObjectURL(url), 120000);
+    }).catch(err => { if (w) w.close(); alert(err.message); });
+  }, true);
+
   const PERFIS_EDICAO = ['ADMIN', 'PRESTACAO_CONTAS', 'GERENTE_PROJETO'];
   const STATUS_PROJETO = ['Em implantação', 'Em execução', 'Encerrado', 'Suspenso'];
   let TIPOS = ['Prestação de serviço', 'Compra de bens', 'Compra de consumo', 'Ativo imobilizado'];
@@ -1550,6 +1620,7 @@
     $('navPagamentos').classList.toggle('oculto', !pode('pagamentos'));
     $('navSit').classList.toggle('oculto', !pode('sit'));
     $('navExt').classList.toggle('oculto', !pode('extratos'));
+    $('navFis').classList.toggle('oculto', !pode('extratos') && !pode('sit'));
     $('btnInstituicoes').classList.toggle('oculto', !pode('instituicoes'));
     $('btnNovoProjeto').classList.toggle('oculto', !podeCriarProjeto());
     $('navConfig').classList.toggle('oculto', !ehAdmin());
@@ -1635,6 +1706,7 @@
     if (rota.tipo === 'pagamentos' && pode('pagamentos')) return abrirPagamentos(rota.id, rota.aba);
     if (rota.tipo === 'sit' && pode('sit')) return abrirSit(rota.id, rota.aba);
     if (rota.tipo === 'extratos' && pode('extratos')) return abrirExtratos(rota.id);
+    if (rota.tipo === 'fisica' && (pode('extratos') || pode('sit'))) return abrirFisica(rota.id, rota.aba);
     return mostrarLista();
   }
   // ---------- abrir em nova aba (Ctrl/⌘ + clique, botão do meio do mouse ou "Abrir link em nova aba")
@@ -1646,6 +1718,7 @@
     if (id === 'navPagamentos') return 'pagamentos';
     if (id === 'navSit') return 'sit/' + (($('sitProjeto') && $('sitProjeto').value) || '');
     if (id === 'navExt') return 'extratos/' + (($('extProjeto') && $('extProjeto').value) || '');
+    if (id === 'navFis') return 'fisica/' + (($('fisProjeto') && $('fisProjeto').value) || '');
     if (id === 'navForn') return 'fornecedores';
     if (id === 'navConfig') return 'config';
     if (el.classList.contains('projeto') && el.dataset.id) return 'projeto/' + el.dataset.id + '/dados';
@@ -1685,7 +1758,7 @@
   // Botões voltar/avançar do navegador (e do mouse)
   window.addEventListener('popstate', () => { if (usuario && sessao.get()) irParaRota(lerRota()); });
 
-  const VIEWS = ['viewLista', 'viewDetalhe', 'viewInst', 'viewPag', 'viewSit', 'viewConfig', 'viewForn', 'viewExt'];
+  const VIEWS = ['viewLista', 'viewDetalhe', 'viewInst', 'viewPag', 'viewSit', 'viewConfig', 'viewForn', 'viewExt', 'viewFis'];
   function mostrarView(id) { VIEWS.forEach(v => $(v).classList.toggle('oculto', v !== id)); }
   function navAtivo(id, migalha) {
     seqTela++;
@@ -1780,7 +1853,7 @@
     $('detInst').textContent = atual.instituicao
       ? `${atual.instituicao.razao_social || atual.instituicao.sigla} · CNPJ ${atual.instituicao.cnpj || '—'}`
       : (novo ? '' : '⚠️ Projeto sem instituição vinculada. Selecione abaixo e salve.');
-    $('detPasta').classList.toggle('oculto', !atual.pasta_url);
+    $('detPasta').classList.toggle('oculto', !atual.pasta_url || !(usuario && usuario.drive_direto));
     if (atual.pasta_url) $('detPasta').href = atual.pasta_url;
 
     document.querySelector('[data-aba="orcamento"]').classList.toggle('oculto', novo);
@@ -2113,6 +2186,107 @@ ${n(r.rendimentos) ? `<p style="margin:10px 0 0;color:#5b6770">Rendimentos de ap
 </body></html>`);
     w.document.close();
   });
+
+  /** Relatório de execução do bimestre (Prestação SIT): mesma lógica do relatório do projeto, recortado no bimestre. */
+  function relatorioBimestre(b) {
+    const p = (sit && sit.projeto) || {}, inst = p.instituicao || {};
+    const n = v => Number(v || 0);
+    const pct = (a, z) => z ? (a / z * 100).toFixed(1).replace('.', ',') + '%' : '—';
+    const dt = v => v ? dataBr(String(v).slice(0, 10)) : '—';
+    const rs = (b.rubricas || []).filter(x => n(x.orcado) || n(x.acumulado));
+    const total = n(p.valor_total) || n(b.total_projeto) || rs.reduce((t, x) => t + n(x.orcado), 0);
+    const orcado = rs.reduce((t, x) => t + n(x.orcado), 0);
+    const noBim = rs.reduce((t, x) => t + n(x.no_bimestre), 0);
+    const acum = rs.reduce((t, x) => t + n(x.acumulado), 0);
+    const saldo = total - acum;
+    const mm = b.meses_mov || [];
+    const soma = k => mm.reduce((t, m) => t + n(m[k]), 0);
+    const ini = mm.length ? n(mm[0].saldo_inicial) : n(b.saldo_inicial_calc), fim = mm.length ? n(mm[mm.length - 1].saldo_final) : n(b.saldo_final_calc);
+    const lanc = (b.lancamentos || []).slice();
+    const dataPg = x => (x.pagamento && (x.pagamento.data_pagamento || x.pagamento.data_debito_conta)) || '';
+    const valorPg = x => n((x.pagamento && x.pagamento.valor) || (x.nf && x.nf.valor) || x.valor_previsto);
+    const barra = (v, cor) => `<div class="barra"><span style="width:${Math.min(100, total ? v / total * 100 : 0).toFixed(1)}%;background:${cor}"></span></div>`;
+    const w = window.open('', '_blank');
+    if (!w) return alert('O navegador bloqueou a janela. Libere pop-ups para este site.');
+    w.document.write(`<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<title>Relatório de execução – ${esc(b.rotulo)} – ${esc(p.sigla || p.nome_projeto || '')}</title>
+<style>
+  @page { size: A4 landscape; margin: 12mm; }
+  * { box-sizing: border-box; }
+  body { font-family: Arial, Helvetica, sans-serif; color: #1f2a33; margin: 24px; font-size: 12px; }
+  .acoes { margin-bottom: 16px; } .acoes button { font-size: 14px; padding: 8px 16px; border-radius: 8px; border: 1px solid #2c5a85; background: #2c5a85; color: #fff; cursor: pointer; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid #2c5a85; padding-bottom: 10px; margin-bottom: 16px; }
+  header h1 { font-size: 20px; margin: 0 0 4px; } header p { margin: 0; color: #5b6770; }
+  .emitido { text-align: right; color: #5b6770; font-size: 11px; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: #2c5a85; margin: 20px 0 8px; }
+  .dados { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px 20px; background: #f6f3ee; border-radius: 10px; padding: 14px 16px; }
+  .dados div span { display: block; color: #5b6770; font-size: 10.5px; } .dados div b { font-size: 12.5px; }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .kpi { border: 1px solid #e3ddd3; border-radius: 10px; padding: 10px 12px; } .kpi span { color: #5b6770; font-size: 10.5px; display: block; }
+  .kpi strong { font-size: 17px; display: block; margin: 2px 0; } .kpi small { color: #5b6770; }
+  .barra { height: 6px; background: #ece7df; border-radius: 4px; overflow: hidden; margin-top: 6px; } .barra span { display: block; height: 100%; }
+  table { width: 100%; border-collapse: collapse; } th, td { padding: 6px 7px; border-bottom: 1px solid #e6e1d8; text-align: left; vertical-align: top; }
+  th { background: #f6f3ee; font-size: 10px; text-transform: uppercase; letter-spacing: .04em; color: #4a5560; }
+  td.n, th.n { text-align: right; white-space: nowrap; } tfoot td { font-weight: bold; background: #f6f3ee; border-top: 2px solid #c9c2b6; }
+  footer { margin-top: 22px; color: #8a949c; font-size: 10px; border-top: 1px solid #e6e1d8; padding-top: 8px; }
+  tr { page-break-inside: avoid; }
+  @media print { body { margin: 0; } .acoes { display: none; } }
+</style></head><body>
+<div class="acoes"><button onclick="print()">🖨️ Imprimir / salvar em PDF</button></div>
+<header>
+  <div><h1>Relatório de execução – ${esc(b.rotulo)}</h1><p><b>${esc(p.nome_projeto || '')}</b>${p.sigla ? ' (' + esc(p.sigla) + ')' : ''} · período de ${dt(b.inicio)} a ${dt(b.fim)}</p></div>
+  <div class="emitido">Emitido em ${new Date().toLocaleDateString('pt-BR')}${b.status ? '<br>Situação: ' + esc(b.status) : ''}</div>
+</header>
+
+<h2>Dados gerais</h2>
+<div class="dados">
+  <div style="grid-column:span 2"><span>Instituição</span><b>${esc(inst.razao_social || inst.sigla || '—')}</b></div>
+  <div><span>CNPJ</span><b>${esc(inst.cnpj || '—')}</b></div>
+  <div><span>Nº do Termo de Fomento</span><b>${esc(p.termo || '—')}</b></div>
+  <div style="grid-column:span 2"><span>Projeto</span><b>${esc(p.nome_projeto || '—')}</b></div>
+  <div><span>Edital</span><b>${esc(p.num_edital || '—')}</b></div>
+  <div><span>Órgão</span><b>${esc(p.orgao || '—')}</b></div>
+  <div><span>Vigência</span><b>${dt(p.inicio_vigencia)} a ${dt(p.fim_vigencia)}</b></div>
+  <div><span>Bimestre</span><b>${esc(b.rotulo)} (${dt(b.inicio)} a ${dt(b.fim)})</b></div>
+  <div style="grid-column:span 2"><span>Conta do projeto</span><b>${esc(p.banco || '—')}${p.agencia ? ' · ag. ' + esc(p.agencia) : ''}${p.conta ? ' · c/c ' + esc(p.conta) : ''}</b></div>
+</div>
+
+<h2>Resumo financeiro</h2>
+<div class="kpis">
+  <div class="kpi"><span>Valor total do projeto</span><strong>${brl(total)}</strong><small>${rs.length} rubrica(s)</small></div>
+  <div class="kpi"><span>Executado no bimestre</span><strong>${brl(noBim)}</strong><small>${pct(noBim, total)} do projeto · ${lanc.length} pagamento(s)</small>${barra(noBim, '#7a9cc0')}</div>
+  <div class="kpi"><span>Executado acumulado (até este bimestre)</span><strong>${brl(acum)}</strong><small>${pct(acum, total)} do projeto</small>${barra(acum, '#2e7d5b')}</div>
+  <div class="kpi"><span>Saldo a executar</span><strong>${brl(saldo)}</strong><small>${pct(saldo, total)} do projeto</small></div>
+</div>
+
+<h2>Movimentação da conta no bimestre</h2>
+<table>
+  <thead><tr><th>Mês</th><th class="n">Saldo inicial</th><th class="n">Rendimento bruto</th><th class="n">IR/IOF</th><th class="n">Rendimento líquido</th><th class="n">Outros créditos</th><th class="n">Despesas</th><th class="n">Saldo final</th></tr></thead>
+  <tbody>${mm.map(m => `<tr><td>${esc(mesExt(m.mes))}</td><td class="n">${brl(n(m.saldo_inicial))}</td><td class="n">${m.rendimento_bruto === '' ? '—' : brl(n(m.rendimento_bruto))}</td>
+    <td class="n">${m.ir_retido === '' ? '—' : brl(n(m.ir_retido))}</td><td class="n">${brl(n(m.rendimentos))}</td><td class="n">${brl(n(m.outros_creditos))}</td><td class="n">${brl(n(m.despesas))}</td><td class="n">${brl(n(m.saldo_final))}</td></tr>`).join('')}</tbody>
+  <tfoot><tr><td>Bimestre</td><td class="n">${brl(ini)}</td><td class="n">${brl(soma('rendimento_bruto'))}</td><td class="n">${brl(soma('ir_retido'))}</td><td class="n">${brl(soma('rendimentos'))}</td><td class="n">${brl(soma('outros_creditos'))}</td><td class="n">${brl(soma('despesas'))}</td><td class="n">${brl(fim)}</td></tr></tfoot>
+</table>
+
+<h2>Execução por rubrica</h2>
+<table>
+  <thead><tr><th>Item</th><th>Rubrica</th><th class="n">Orçado</th><th class="n">Executado no bimestre</th><th class="n">Executado acumulado</th><th class="n">Saldo</th><th class="n">% exec.</th></tr></thead>
+  <tbody>${rs.map((x, i) => `<tr><td>${esc(x.codigo || String(i + 1))}</td><td><b>${esc(x.rubrica || '')}</b></td><td class="n">${brl(n(x.orcado))}</td>
+    <td class="n">${n(x.no_bimestre) ? brl(n(x.no_bimestre)) : '—'}</td><td class="n">${brl(n(x.acumulado))}</td><td class="n">${brl(n(x.orcado) - n(x.acumulado))}</td><td class="n">${pct(n(x.acumulado), n(x.orcado))}</td></tr>`).join('')}</tbody>
+  <tfoot><tr><td colspan="2">Total</td><td class="n">${brl(orcado)}</td><td class="n">${brl(noBim)}</td><td class="n">${brl(acum)}</td><td class="n">${brl(orcado - acum)}</td><td class="n">${pct(acum, orcado)}</td></tr></tfoot>
+</table>
+
+<h2>Pagamentos do bimestre</h2>
+${lanc.length ? `<table>
+  <thead><tr><th>Data</th><th>Contratado / fornecedor</th><th>Rubrica</th><th>Competência</th><th>Nota fiscal</th><th class="n">Valor</th></tr></thead>
+  <tbody>${lanc.map(x => `<tr><td>${dt(dataPg(x))}</td><td>${esc(x.contratado || '')}</td><td>${esc(x.rubrica || '')}</td><td>${x.competencia ? esc(mesExt(String(x.competencia).slice(0, 7))) : '—'}</td>
+    <td>${x.nf && x.nf.numero ? 'nº ' + esc(x.nf.numero) : '—'}</td><td class="n">${brl(valorPg(x))}</td></tr>`).join('')}</tbody>
+  <tfoot><tr><td colspan="5">Total</td><td class="n">${brl(lanc.reduce((t, x) => t + valorPg(x), 0))}</td></tr></tfoot>
+</table>` : '<p>Nenhum pagamento neste bimestre.</p>'}
+
+<footer>Executado = soma dos pagamentos lançados no sistema (pela data do pagamento). Acumulado = do início do projeto até o fim deste bimestre. Saldo = valor orçado − executado acumulado. Relatório gerado pelo Gestor de Projetos em ${new Date().toLocaleString('pt-BR')}.</footer>
+</body></html>`);
+    w.document.close();
+  }
 
   $('formRubrica').addEventListener('submit', async e => {
     e.preventDefault();
@@ -2549,7 +2723,7 @@ ${n(r.rendimentos) ? `<p style="margin:10px 0 0;color:#5b6770">Rendimentos de ap
       </div>
       <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
         ${pode ? (ehCompra ? '<button class="btn-sec" id="btnEditarCompra">✏️ Editar compra</button>' : '<button class="btn-sec" id="btnEditarCtr">✏️ Editar dados</button>') : ''}
-        ${ctrAtual.pasta_url ? `<a class="btn-sec" href="${esc(ctrAtual.pasta_url)}" target="_blank" rel="noopener" style="text-decoration:none">📁 Pasta no Drive</a>` : ''}
+        ${ctrAtual.pasta_url && usuario && usuario.drive_direto ? `<a class="btn-sec" href="${esc(ctrAtual.pasta_url)}" target="_blank" rel="noopener" style="text-decoration:none">📁 Pasta no Drive</a>` : ''}
         ${c.modalidade === 'Por demanda' ? '<button class="btn-sec" id="btnIrExec">📋 Palestras e faturamento</button>' : ''}
         ${ctrAtual.pode_reprogramar && (ctrAtual.parcelas_det || []).some(p => parcelaLivre(p))
           ? `<button class="btn-sec" id="btnPausarCtr" title="Pausa (ou retoma) todas as parcelas em aberto desta contratação">${(ctrAtual.parcelas_det || []).filter(p => parcelaLivre(p)).some(p => !p.pausada) ? '⏸ Pausar parcelas em aberto' : '▶ Retomar parcelas pausadas'}</button>` : ''}
@@ -2563,7 +2737,11 @@ ${n(r.rendimentos) ? `<p style="margin:10px 0 0;color:#5b6770">Rendimentos de ap
         <h4>Contrato</h4>
         ${contratoOficial
           ? `<div class="sucesso">✓ Contrato assinado anexado: <a href="${esc(contratoOficial.url)}" target="_blank" rel="noopener">${esc(contratoOficial.nome_arquivo)}</a></div>`
-          : '<div class="aviso">Nenhum contrato assinado anexado. Gere a minuta abaixo ou anexe o contrato assinado em “Documentos” com o tipo <b>Contrato</b>.</div>'}
+          : '<div class="aviso">Nenhum contrato assinado anexado. <b>1)</b> Gere a minuta abaixo, revise e mande assinar. <b>2)</b> Carregue aqui o contrato assinado — a minuta gerada é apagada do Drive e fica salvo só o assinado.</div>'}
+        ${pode ? `<div class="linha-form" style="margin-top:10px">
+            <div style="grid-column:span 3"><label for="upContratoAss">${contratoOficial ? 'Trocar o contrato assinado' : 'Contrato assinado (PDF)'}</label><input id="upContratoAss" type="file" accept=".pdf,application/pdf,image/*"></div>
+            <div style="display:flex;align-items:end"><button class="btn${contratoOficial ? '-sec' : ''}" id="btnContratoAss" style="width:100%">📎 ${contratoOficial ? 'Trocar' : 'Carregar assinado'}</button></div>
+          </div><div class="msg" id="msgContratoAss"></div>` : ''}
         ${pode ? (modelos.length ? `
           <div class="linha-form" style="margin-top:12px">
             <div style="grid-column:span 2"><label for="selModelo">Modelo de contrato</label>
@@ -2571,7 +2749,7 @@ ${n(r.rendimentos) ? `<p style="margin:10px 0 0;color:#5b6770">Rendimentos de ap
             <div><button class="btn" id="btnGerarContrato" style="width:100%">📄 Gerar contrato</button></div>
           </div>` : '<div class="aviso">Nenhum modelo de contrato cadastrado. Na planilha, use <b>Gestor > Cadastrar modelo de contrato</b>.</div>') : ''}
         <div id="resContrato">${gerado ? `
-          <div class="sucesso">Minuta gerada e salva na pasta da contratação:
+          <div class="sucesso">Minuta gerada (provisória — é apagada quando o contrato assinado for carregado):
             <a href="${esc(gerado.pdf_url)}" target="_blank" rel="noopener">abrir PDF</a> ·
             <a href="${esc(gerado.doc_url)}" target="_blank" rel="noopener">abrir versão editável (Google Docs)</a></div>
           ${gerado.pendentes.length ? `<div class="aviso">⚠️ Campos que ficaram sem preencher no modelo: ${gerado.pendentes.map(esc).join(', ')}. Confira se o nome está igual à lista de campos.</div>` : ''}
@@ -2651,6 +2829,17 @@ ${n(r.rendimentos) ? `<p style="margin:10px 0 0;color:#5b6770">Rendimentos de ap
     ligar('btnEditarCompra', () => { $('dlgCtr').close(); abrirCompra(ctrAtual); });
     ligar('btnGerarContrato', gerarContrato);
     ligar('btnUpload', enviarDoc);
+    ligar('btnContratoAss', async e => {
+      const f = $('upContratoAss').files[0];
+      if (!f) return msg('msgContratoAss', 'Selecione o arquivo do contrato assinado.');
+      if (!confirm('Salvar este arquivo como o contrato assinado?\n\nA minuta gerada pelo sistema' + (ctrAtual.contratacao.id_doc_contrato ? ' e o contrato assinado anterior' : '') + ' serão apagados do Drive (ficam na lixeira por 30 dias).')) return;
+      const btn = e.currentTarget; btn.disabled = true; msg('msgContratoAss', 'Enviando…', 'ok');
+      try {
+        const arquivo = await lerArquivo(f);
+        ctrAtual = await api('enviarDocumento', { id_contratacao: ctrAtual.contratacao.id_contratacao, tipo: 'Contrato', arquivo });
+        ctrMudou = true; renderCtr(); toast('Contrato assinado salvo ✓');
+      } catch (err) { msg('msgContratoAss', err.message); btn.disabled = false; }
+    });
     ligar('btnAddCot', adicionarCotacao);
     $('corpoCtr').querySelectorAll('[data-exdoc]').forEach(b => b.addEventListener('click', () => excluirDoc(b.dataset.exdoc)));
     $('corpoCtr').querySelectorAll('[data-excot]').forEach(b => b.addEventListener('click', () => excluirCot(b.dataset.excot)));
@@ -2731,7 +2920,7 @@ ${n(r.rendimentos) ? `<p style="margin:10px 0 0;color:#5b6770">Rendimentos de ap
           <h3>${esc(p.funcao)} <small>${esc(p.id_processo)} · ${esc(p.rubrica_descricao)} · ${esc(p.meses)} meses · ${dataBr(p.data_cotacao)}</small></h3>
           <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
             <span class="st ${p.status === 'Contratado' || p.status === 'Concluído' ? 'verde' : 'amarelo'}">${esc(p.status)}</span>
-            ${p.pasta_url ? `<a class="btn-sec" style="text-decoration:none" href="${esc(p.pasta_url)}" target="_blank" rel="noopener">📁 Pasta</a>` : ''}
+            ${p.pasta_url && usuario && usuario.drive_direto ? `<a class="btn-sec" style="text-decoration:none" href="${esc(p.pasta_url)}" target="_blank" rel="noopener">📁 Pasta</a>` : ''}
             ${pode ? `<button class="btn-sec" data-edproc="${esc(p.id_processo)}">✏️ Editar</button>` : ''}
             ${pode && !p.id_contratacao ? `<button class="btn-link perigo" data-exproc="${esc(p.id_processo)}">Excluir</button>` : ''}
           </div>
@@ -2808,8 +2997,10 @@ ${n(r.rendimentos) ? `<p style="margin:10px 0 0;color:#5b6770">Rendimentos de ap
     $('pc_id_modelo').innerHTML = modelos.length
       ? modelos.map(m => `<option value="${esc(m.id_modelo)}">${esc(m.nome)}</option>`).join('')
       : '<option value="">Nenhum modelo cadastrado – anexe as cotações prontas</option>';
-    const blocos = procEditando ? procEditando.cotacoes.map((c, i) => i + 1) : [1, 2, 3];
-    $('blocosCot').innerHTML = blocos.map(n => `<fieldset data-bloco="${n}"><legend>Cotação ${n}</legend>
+    // Edição: as cotações já salvas + blocos vazios até completar 3 (para completar o processo depois)
+    const blocos = [1, 2, 3], nExist = procEditando ? procEditando.cotacoes.length : 0;
+    const ehNova = n => !procEditando || n > nExist;
+    $('blocosCot').innerHTML = blocos.map(n => `<fieldset data-bloco="${n}"><legend>Cotação ${n}${procEditando && n > nExist ? ' · nova (opcional)' : ''}</legend>
       <div class="linha-form puxar-cot" style="margin-bottom:10px">
         <div><label for="b${n}_busca">Buscar no menu Fornecedores</label><input id="b${n}_busca" placeholder="nome, CNPJ ou CPF" autocomplete="off"></div>
         <div style="grid-column:span 2"><label for="b${n}_escolha">Cadastro da planilha</label><select id="b${n}_escolha"></select></div>
@@ -2818,7 +3009,7 @@ ${n(r.rendimentos) ? `<p style="margin:10px 0 0;color:#5b6770">Rendimentos de ap
       <div class="dica" id="b${n}_puxou" style="margin:-4px 0 10px">Opcional: puxe do cadastro ou preencha à mão. Os valores (hora/mensal) são sempre digitados.</div>
       <div class="form-grade">${CAMPOS_BLOCO.map(([k, rot, larg]) =>
         `<div class="${larg || ''}"><label for="b${n}_${k}">${rot}</label><input id="b${n}_${k}"${k.startsWith('valor') ? ' inputmode="decimal"' : ''}></div>`).join('')}
-        <div class="largo${procEditando ? ' oculto' : ''}"><label for="b${n}_arquivo">Já tenho esta cotação pronta (anexar em vez de gerar)</label><input id="b${n}_arquivo" type="file"></div>
+        <div class="largo${ehNova(n) ? '' : ' oculto'}"><label for="b${n}_arquivo">Já tenho esta cotação pronta (anexar em vez de gerar)</label><input id="b${n}_arquivo" type="file"></div>
       </div>
       <div class="total-preview" id="b${n}_prev">Preencha o valor da hora ou o valor mensal</div></fieldset>`).join('');
     blocos.forEach(n => ['valor_hora', 'valor_unitario_mensal'].forEach(k => $(`b${n}_${k}`).addEventListener('input', atualizarPrevCot)));
@@ -2849,6 +3040,7 @@ ${n(r.rendimentos) ? `<p style="margin:10px 0 0;color:#5b6770">Rendimentos de ap
         $(`b${n}_valor_hora`).addEventListener('input', () => { if ($(`b${n}_valor_hora`).value.trim()) $(`b${n}_valor_unitario_mensal`).value = ''; atualizarPrevCot(); });
         $(`b${n}_valor_unitario_mensal`).addEventListener('input', () => { if ($(`b${n}_valor_unitario_mensal`).value.trim()) $(`b${n}_valor_hora`).value = ''; atualizarPrevCot(); });
       });
+      for (let n = nExist + 1; n <= 3; n++) $(`b${n}_puxou`).textContent = 'Cotação ainda não feita: preencha para incluir neste processo (ou deixe em branco). Ela é gerada pelo modelo, ou anexe o arquivo pronto.';
       $('pc_horas_mensais').addEventListener('input', () => { if (!procEditando) return;
         procEditando.cotacoes.forEach((c, i) => { const n = i + 1; if ($(`b${n}`+'_valor_hora') && $(`b${n}_valor_hora`).value.trim()) $(`b${n}_valor_unitario_mensal`).value = ''; }); atualizarPrevCot(); });
       atualizarPrevCot();
@@ -2943,13 +3135,21 @@ ${n(r.rendimentos) ? `<p style="margin:10px 0 0;color:#5b6770">Rendimentos de ap
     const p = procEditando, regerar = !$('pc_regerar_box').classList.contains('oculto') && $('pc_regerar').checked;
     msg('msgProc', regerar ? 'Salvando e gerando os documentos de novo… pode levar até 1 minuto.' : 'Salvando…', 'ok');
     try {
-      const dados = { id_processo: p.id_processo, id_modelo: $('pc_id_modelo').value, regerar,
+      const novas = [];
+      for (let n = p.cotacoes.length + 1; n <= 3; n++) {
+        const c = {}; CAMPOS_BLOCO.forEach(([k]) => c[k] = $(`b${n}_${k}`).value);
+        const f = $(`b${n}_arquivo`).files[0];
+        c.arquivo = f ? await lerArquivo(f) : null;
+        if (CAMPOS_BLOCO.some(([k]) => String(c[k] || '').trim()) || c.arquivo) novas.push(c);
+      }
+      if (novas.length) msg('msgProc', `Salvando e gerando ${novas.length} cotação(ões) nova(s)… pode levar até 1 minuto.`, 'ok');
+      const dados = { id_processo: p.id_processo, id_modelo: $('pc_id_modelo').value, regerar, novas,
         cotacoes: p.cotacoes.map((c, i) => { const o = { id_cotacao: c.id_cotacao }; CAMPOS_BLOCO.forEach(([k]) => o[k] = $(`b${i + 1}_${k}`).value); return o; }) };
       ['funcao', 'horas_mensais', 'dias_mes', 'meses', 'data_cotacao', 'descricao_atividades'].forEach(k => dados[k] = $('pc_' + k).value);
       const r = await api('editarProcessoCotacao', dados);
       atual.processos_cotacao = r.processos;
       $('dlgProc').close(); renderCotacoes();
-      toast('Cotação atualizada ✓' + (r.resumo.regeradas ? ` · ${r.resumo.regeradas} documento(s) gerado(s) de novo` : '') +
+      toast('Cotação atualizada ✓' + (r.resumo.novas ? ` · ${r.resumo.novas} cotação(ões) nova(s) incluída(s)` : '') + (r.resumo.regeradas ? ` · ${r.resumo.regeradas} documento(s) gerado(s) de novo` : '') +
         (r.resumo.mantidas.length ? ' · mantidos: ' + r.resumo.mantidas.join(', ') : ''));
     } catch (err) { msg('msgProc', err.message); }
     btn.disabled = false;
@@ -4318,13 +4518,16 @@ ${n(r.rendimentos) ? `<p style="margin:10px 0 0;color:#5b6770">Rendimentos de ap
           <div class="largo" style="grid-column:1/-1"><label for="bim_obs">Observações</label><textarea id="bim_obs" rows="2">${esc(r.observacoes || '')}</textarea></div>
         </div>
         <p class="dica" id="sitConta"></p>
+        ${!ed ? '<div class="form-acoes"><button class="btn-sec" id="btnBimRelatorio" title="Relatório de execução do bimestre (imprimir ou salvar em PDF)">📄 Gerar relatório</button></div>' : ''}
         ${ed ? `<div class="form-acoes"><div class="msg" id="msgBim"></div>
+          <button class="btn-sec" id="btnBimRelatorio" title="Relatório de execução do bimestre (imprimir ou salvar em PDF)">📄 Gerar relatório</button>
           <button class="btn-sec" id="btnBimSalvar">Salvar dados</button>
           <button class="btn-sec" id="btnBimExportar" title="Gera os arquivos .TXT no layout de importação do SIT (TCE-PR)">📤 Gerar arquivos do SIT</button>
           ${enviado ? '<button class="btn-link" id="btnBimReabrir">↩ Reabrir bimestre</button>' : '<button class="btn" id="btnBimEnviar">📤 Marcar bimestre como enviado</button>'}</div>` : ''}
       </section>`;
 
     if (!ed) $('sitCorpo').querySelectorAll('.painel:last-child input, .painel:last-child textarea, .painel:last-child select').forEach(el => el.disabled = true);
+    if ($('btnBimRelatorio')) $('btnBimRelatorio').addEventListener('click', () => relatorioBimestre(b));
     if (b.primeiro_bimestre && (b.meses_mov || [])[0] && b.meses_mov[0].primeiro_mes) {
       const d = document.createElement('div'); d.className = 'dica';
       d.textContent = 'Primeiro mês do projeto: o saldo inicial é digitado (valor recebido). Nos demais meses ele vem do saldo final anterior.';
@@ -5091,15 +5294,16 @@ ${n(r.rendimentos) ? `<p style="margin:10px 0 0;color:#5b6770">Rendimentos de ap
   function abrirConfig(aba) {
     navAtivo('navConfig', 'Configurações');
     mostrarView('viewConfig');
-    trocarAbaCfg(['projetos', 'listas'].includes(aba) ? aba : 'usuarios');
+    trocarAbaCfg(['projetos', 'listas', 'fisica'].includes(aba) ? aba : 'usuarios');
   }
   function trocarAbaCfg(aba) {
     document.querySelectorAll('[data-cfg]').forEach(b => b.setAttribute('aria-selected', b.dataset.cfg === aba));
     $('cfgUsuarios').classList.toggle('oculto', aba !== 'usuarios');
     $('cfgProjetos').classList.toggle('oculto', aba !== 'projetos');
     $('cfgListas').classList.toggle('oculto', aba !== 'listas');
+    $('cfgFisica').classList.toggle('oculto', aba !== 'fisica');
     gravarRota('config/' + aba);
-    aba === 'usuarios' ? carregarUsuarios() : aba === 'listas' ? carregarListas() : carregarProjetosAdmin();
+    aba === 'usuarios' ? carregarUsuarios() : aba === 'listas' ? carregarListas() : aba === 'fisica' ? carregarCfgFisica() : carregarProjetosAdmin();
   }
   document.querySelectorAll('[data-cfg]').forEach(b => b.addEventListener('click', () => trocarAbaCfg(b.dataset.cfg)));
   async function carregarListas() {
@@ -5225,13 +5429,15 @@ ${n(r.rendimentos) ? `<p style="margin:10px 0 0;color:#5b6770">Rendimentos de ap
   }
   $('btnNovoUsuario').addEventListener('click', () => abrirUsuario(null));
   $('btnSyncDrive').addEventListener('click', async e => {
-    if (!confirm('Liberar o acesso aos arquivos do Google Drive para todos os usuários ativos?\n\nQuem vê todas as instituições recebe a pasta geral; usuários de instituição, só a pasta da própria instituição.')) return;
-    const b = e.currentTarget; b.disabled = true; b.textContent = 'Liberando…';
+    if (!confirm('Ajustar o acesso às pastas do Google Drive?\n\n• Equipe interna (Administrador, Prestação de contas e personalizados com todas as instituições + Pagamentos editar): recebe a pasta do sistema.\n• Usuários das instituições: saem de todas as pastas do Drive e passam a abrir os arquivos só pelo sistema.\n\nQuem não é usuário do sistema (ex.: um contador com quem vocês compartilharam) não é alterado.')) return;
+    const b = e.currentTarget; b.disabled = true; b.textContent = 'Ajustando…';
     try {
       const r = await api('sincronizarDriveUsuarios', {});
-      alert(`Acesso ao Drive liberado para ${r.liberados} usuário(s).` + (r.falhas.length ? '\n\nNão foi possível:\n' + r.falhas.join('\n') : ''));
+      alert(`Pasta do sistema liberada para ${r.liberados} pessoa(s) da equipe.\n` +
+        (r.removidos.length ? `\nAcessos removidos (${r.removidos.length}):\n` + r.removidos.join('\n') : '\nNenhum usuário de instituição estava com pasta compartilhada.') +
+        (r.falhas.length ? '\n\nNão foi possível:\n' + r.falhas.join('\n') : ''));
     } catch (err) { alert(err.message); }
-    b.disabled = false; b.textContent = '🔑 Liberar Drive para todos';
+    b.disabled = false; b.textContent = '🔒 Ajustar acesso ao Drive';
   });
 
   function mostrarSenha(senha, email) {
@@ -6637,6 +6843,191 @@ ${n(r.rendimentos) ? `<p style="margin:10px 0 0;color:#5b6770">Rendimentos de ap
       salvar(m.mes, { taxas_ajuste: v.trim() }, v.trim() ? 'Valor das taxas salvo.' : 'Voltou ao valor lido do PDF.');
     }));
   }
+
+  // ===== Prestação física: relatório + print do envio por período (mensal / bimestral / semestral, conforme o órgão) =====
+  let fis = null;
+  const enviandoFis = {};                                   // "periodo|tipo" → texto de progresso
+  const ST_FIS = { 'Enviada': 'verde', 'A vencer': 'azul', 'Atrasada': 'vermelho', 'Futuro': '', 'Fora da vigência': '' };
+
+  async function abrirFisica(idProjeto, ano) {
+    navAtivo('navFis', 'Prestação física');
+    mostrarView('viewFis');
+    if (!fis || (idProjeto && fis.projeto && fis.projeto.id_projeto !== idProjeto)) { $('fisTabela').innerHTML = '<div class="vazio">Carregando…</div>'; $('fisResumo').innerHTML = ''; }
+    try {
+      if (!idProjeto) {
+        const projetos = lerCache('listarProjetos|{}') || await api('listarProjetos');
+        if (!projetos.length) { $('fisTabela').innerHTML = '<div class="vazio">Nenhum projeto disponível.</div>'; return; }
+        idProjeto = (projetos.find(p => p.id_projeto === $('fisProjeto').value) || projetos[0]).id_projeto;
+      }
+      ano = ano || (fis && fis.projeto && fis.projeto.id_projeto === idProjeto ? fis.ano : '');
+      gravarRota('fisica/' + idProjeto + (ano ? '/' + ano : ''));
+      await apiRapida('obterPrestacaoFisica', ano ? { id_projeto: idProjeto, ano } : { id_projeto: idProjeto }, d => { fis = d; renderFisica(); });
+    } catch (err) { erroComRepetir($('fisTabela'), err, () => abrirFisica(idProjeto, ano)); }
+  }
+
+  function renderFisica() {
+    const d = fis; if (!d || !d.projeto) return;
+    const pr = d.projeto, ed = !!d.pode_editar;
+    $('fisProjeto').innerHTML = d.projetos.map(p => `<option value="${esc(p.id_projeto)}" ${p.id_projeto === pr.id_projeto ? 'selected' : ''}>${esc(p.sigla || p.nome_projeto)}</option>`).join('');
+    $('fisAno').innerHTML = (d.anos || [d.ano]).map(a => `<option ${a === d.ano ? 'selected' : ''}>${a}</option>`).join('');
+    $('fisSub').innerHTML = `${esc(pr.nome_projeto)}${pr.orgao ? ' · órgão: ' + esc(pr.orgao) : ''}${pr.inicio_vigencia ? ` · vigência ${dataBr(pr.inicio_vigencia)} a ${dataBr(pr.fim_vigencia)}` : ''}`;
+    if (!d.frequencia) {
+      $('fisResumo').innerHTML = '';
+      $('fisTitulo').textContent = 'Períodos';
+      $('fisTabela').innerHTML = `<div class="aviso">${pr.orgao
+        ? `O órgão <b>${esc(pr.orgao)}</b> ainda não tem frequência de prestação física cadastrada.`
+        : 'Este projeto está sem o <b>órgão do termo de fomento</b> no cadastro (aba Dados gerais).'}
+        ${d.pode_configurar ? ' Cadastre em <a href="#config/fisica" id="fisIrCfg">Configurações → Prestação física</a>.' : ' Peça ao administrador para cadastrar em Configurações → Prestação física.'}</div>`;
+      if ($('fisIrCfg')) $('fisIrCfg').addEventListener('click', e => { e.preventDefault(); abrirConfig('fisica'); });
+      return;
+    }
+    const t = d.totais;
+    $('fisTitulo').textContent = `Prestação ${d.frequencia.toLowerCase()} · ${d.ano}`;
+    $('fisResumo').innerHTML = `
+      <div class="kpi"><span>Frequência</span><strong>${esc(d.frequencia)}</strong><small>pelo órgão ${esc(pr.orgao)}</small></div>
+      <div class="kpi ok"><span>Enviadas</span><strong>${t.enviadas}</strong><small>no ano</small></div>
+      <div class="kpi"><span>A vencer</span><strong>${t.a_vencer}</strong><small>período em andamento</small></div>
+      <div class="kpi ${t.atrasadas ? 'alerta' : 'ok'}"><span>Atrasadas</span><strong>${t.atrasadas}</strong><small>passaram do vencimento sem envio</small></div>`;
+    const celArq = (x, tipo) => {
+      const k = x.periodo + '|' + tipo, a = tipo === 'RELATORIO' ? x.relatorio : x.comprovante;
+      if (enviandoFis[k]) return `<span class="st">${esc(enviandoFis[k])}</span>`;
+      const fora = x.status === 'Fora da vigência';
+      const inp = rot => ed && !fora ? `<label class="btn-link" style="cursor:pointer">${rot}<input type="file" hidden data-fis-inp="${k}" accept="${tipo === 'RELATORIO' ? '.pdf,.doc,.docx,.zip,application/pdf' : 'image/*,.pdf'}"></label>` : '';
+      if (a) return `<a href="${esc(a.url)}" target="_blank" rel="noopener" title="${esc(a.nome)}">📄 ${tipo === 'RELATORIO' ? 'Relatório' : 'Print'}</a>
+        ${ed ? `<div style="display:flex;gap:10px;font-size:12px;margin-top:2px">${inp('trocar')}<button class="btn-link perigo" style="font-size:12px" data-fis-del="${k}">excluir</button></div>` : ''}
+        ${a.enviado_em ? `<small style="color:var(--suave)">em ${dataBr(a.enviado_em)}</small>` : ''}`;
+      return fora ? '<span style="color:var(--suave)">—</span>' : (ed ? inp('📎 Anexar') : '<span style="color:var(--suave)">—</span>');
+    };
+    const venc = x => {
+      if (x.status === 'Fora da vigência') return `<span style="color:var(--suave)">${dataBr(x.vencimento)}</span>`;
+      const extra = x.status === 'A vencer' ? (x.dias === 0 ? 'vence hoje' : `faltam ${x.dias} dia(s)`) : x.status === 'Atrasada' ? `${-x.dias} dia(s) de atraso` : '';
+      return `${dataBr(x.vencimento)}${extra ? `<br><small style="color:${x.status === 'Atrasada' ? 'var(--alerta)' : 'var(--suave)'}">${extra}</small>` : ''}`;
+    };
+    $('fisTabela').innerHTML = `<div class="tabela-wrap"><table>
+      <thead><tr><th>Período</th><th>Vencimento</th><th>Relatório</th><th>Print do e-mail de envio</th><th>Situação</th><th></th></tr></thead>
+      <tbody>${d.periodos.map(x => `<tr${x.status === 'Fora da vigência' || x.status === 'Futuro' ? ' style="opacity:.6"' : ''}>
+        <td style="white-space:nowrap"><b>${esc(x.rotulo)}</b><br><small style="color:var(--suave)">${mesExt(x.inicio)}${x.inicio !== x.fim ? ' a ' + mesExt(x.fim) : ''}</small></td>
+        <td style="white-space:nowrap">${venc(x)}</td>
+        <td class="fis-cel" data-fis-drop="${x.periodo}|RELATORIO">${celArq(x, 'RELATORIO')}</td>
+        <td class="fis-cel" data-fis-drop="${x.periodo}|COMPROVANTE">${celArq(x, 'COMPROVANTE')}</td>
+        <td><span class="st ${ST_FIS[x.status] || ''}">${esc(x.status)}</span>${x.enviada_em ? `<br><small style="color:var(--suave)">em ${dataBr(x.enviada_em)}</small>` : ''}</td>
+        <td style="white-space:nowrap">${!ed || x.status === 'Fora da vigência' ? '' : x.status === 'Enviada'
+          ? `<button class="btn-link" data-fis-desfazer="${x.periodo}">desfazer envio</button>`
+          : `<button class="btn${x.relatorio && x.comprovante ? '' : '-sec'}" data-fis-enviar="${x.periodo}" ${x.relatorio && x.comprovante ? '' : 'disabled title="Anexe o relatório e o print do e-mail de envio"'}>✓ Marcar como enviada</button>`}</td>
+      </tr>`).join('')}</tbody></table></div>`;
+    ligarFisica();
+  }
+
+  /** Envio de arquivo: até 8 MB vai inteiro; acima disso, em partes de 5 MB direto para o Drive. */
+  async function enviarArquivoFisica(idp, periodo, tipo, file, aviso) {
+    const limite = (fis && fis.limite_mb) || 300;
+    if (file.size > limite * 1024 * 1024) throw new Error(`Arquivo maior que ${limite} MB.`);
+    if (file.size <= 8 * 1024 * 1024) {
+      aviso('enviando…');
+      return api('anexarFisica', { id_projeto: idp, periodo, tipo, arquivo: await lerArquivo(file) });
+    }
+    const ini = await api('iniciarUploadFisica', { id_projeto: idp, periodo, tipo, nome: file.name, mime: file.type || 'application/pdf', tamanho: file.size });
+    const tam = ini.pedaco;
+    let r = null;
+    for (let pos = 0; pos < file.size; pos += tam) {
+      aviso(`enviando ${Math.round(pos / file.size * 100)}%…`);
+      const buf = new Uint8Array(await file.slice(pos, Math.min(pos + tam, file.size)).arrayBuffer());
+      let bin = ''; for (let i = 0; i < buf.length; i += 0x8000) bin += String.fromCharCode.apply(null, buf.subarray(i, i + 0x8000));
+      let tentativas = 0;
+      for (;;) {
+        try { r = await api('enviarPedacoFisica', { upload_id: ini.upload_id, inicio: pos, base64: btoa(bin) }); break; }
+        catch (err) { if (++tentativas >= 3) throw err; aviso('conexão instável, tentando de novo…'); }
+      }
+    }
+    return r;
+  }
+
+  function ligarFisica() {
+    const T = $('fisTabela'), d = fis, idp = d.projeto.id_projeto;
+    const enviar = async (k, file) => {
+      const [periodo, tipo] = k.split('|');
+      const x = d.periodos.find(p => p.periodo === periodo) || {};
+      if ((tipo === 'RELATORIO' ? x.relatorio : x.comprovante) && !confirm('Trocar o arquivo já anexado? O anterior vai para a lixeira do Drive.')) return;
+      enviandoFis[k] = 'preparando…'; renderFisica();
+      try {
+        const r = await enviarArquivoFisica(idp, periodo, tipo, file, txt => { enviandoFis[k] = txt; const c = T.querySelector(`[data-fis-drop="${k}"]`); if (c) c.innerHTML = `<span class="st">${esc(txt)}</span>`; });
+        delete enviandoFis[k];
+        if (r && r.periodos) { fis = r; gravarCache(chaveDe('obterPrestacaoFisica', { id_projeto: idp, ano: r.ano }), r); }
+        toast(tipo === 'RELATORIO' ? 'Relatório anexado ✓' : 'Print do envio anexado ✓');
+      } catch (err) { delete enviandoFis[k]; alert(err.message); }
+      renderFisica();
+    };
+    T.querySelectorAll('[data-fis-inp]').forEach(inp => inp.addEventListener('change', () => { const f = inp.files[0]; if (f) enviar(inp.dataset.fisInp, f); }));
+    if (d.pode_editar) T.querySelectorAll('[data-fis-drop]').forEach(td => {
+      const x = d.periodos.find(p => p.periodo === td.dataset.fisDrop.split('|')[0]);
+      if (!x || x.status === 'Fora da vigência') return;
+      td.addEventListener('dragover', e => { e.preventDefault(); td.classList.add('ext-sobre'); });
+      td.addEventListener('dragleave', () => td.classList.remove('ext-sobre'));
+      td.addEventListener('drop', e => { e.preventDefault(); td.classList.remove('ext-sobre'); const f = e.dataTransfer.files[0]; if (f) enviar(td.dataset.fisDrop, f); });
+    });
+    const acao = async (nome, dados, ok) => {
+      try { fis = await api(nome, Object.assign({ id_projeto: idp }, dados)); renderFisica(); toast(ok); } catch (err) { alert(err.message); }
+    };
+    T.querySelectorAll('[data-fis-del]').forEach(b => b.addEventListener('click', () => {
+      const [periodo, tipo] = b.dataset.fisDel.split('|');
+      if (!confirm('Excluir este arquivo? Ele vai para a lixeira do Drive.' + ((d.periodos.find(p => p.periodo === periodo) || {}).status === 'Enviada' ? '\n\nO período deixa de estar marcado como enviado.' : ''))) return;
+      acao('excluirDocFisica', { periodo, tipo }, 'Arquivo excluído.');
+    }));
+    T.querySelectorAll('[data-fis-enviar]').forEach(b => b.addEventListener('click', () => acao('marcarEnviadaFisica', { periodo: b.dataset.fisEnviar, enviada: true }, 'Prestação marcada como enviada ✓')));
+    T.querySelectorAll('[data-fis-desfazer]').forEach(b => b.addEventListener('click', () => {
+      if (!confirm('Desmarcar o envio deste período?')) return;
+      acao('marcarEnviadaFisica', { periodo: b.dataset.fisDesfazer, enviada: false }, 'Envio desmarcado.');
+    }));
+  }
+  $('fisProjeto').addEventListener('change', () => abrirFisica($('fisProjeto').value));
+  $('fisAno').addEventListener('change', () => abrirFisica(fis.projeto.id_projeto, $('fisAno').value));
+  $('navFis').addEventListener('click', () => abrirFisica($('fisProjeto').value || (fis && fis.projeto && fis.projeto.id_projeto) || ''));
+
+  // --- Configurações → Prestação física (órgão → frequência)
+  let cfgFis = null;
+  async function carregarCfgFisica() {
+    msg('msgCfgFis', '');
+    try { cfgFis = await lerAgora('obterConfigFisica', {}); renderCfgFisica(); }
+    catch (err) { $('cfgFisTabela').innerHTML = `<div class="vazio">${esc(err.message)}</div>`; }
+  }
+  function linhasCfgFisAtual() {
+    return [...$('cfgFisTabela').querySelectorAll('tr[data-fis-lin]')].map(tr => ({ orgao: tr.querySelector('input').value.trim(), frequencia: tr.querySelector('select').value }));
+  }
+  function renderCfgFisica(linhas) {
+    const c = cfgFis; if (!c) return;
+    linhas = linhas || c.tabela.slice();
+    // órgãos dos projetos que ainda não estão na tabela entram como sugestão
+    const ja = linhas.map(x => semAcento(x.orgao).trim());
+    if (!linhas.length || arguments.length === 0) c.orgaos_projetos.forEach(o => { if (!ja.includes(semAcento(o).trim())) linhas.push({ orgao: o, frequencia: '' }); });
+    $('cfgFisTabela').innerHTML = `<div class="tabela-wrap"><table>
+      <thead><tr><th>Órgão do termo de fomento</th><th>Frequência da prestação física</th><th></th></tr></thead>
+      <tbody>${linhas.map((x, i) => `<tr data-fis-lin="${i}">
+        <td><input value="${esc(x.orgao)}" placeholder="ex.: SEDEF/PR" list="cfgFisOrgaos"></td>
+        <td><select><option value="">— escolha —</option>${c.frequencias.map(f => `<option ${f === x.frequencia ? 'selected' : ''}>${f}</option>`).join('')}</select></td>
+        <td><button class="btn-link perigo" type="button" data-fis-rem="${i}">remover</button></td></tr>`).join('') || '<tr><td colspan="3" class="dica">Nenhum órgão. Clique em “Adicionar órgão”.</td></tr>'}</tbody>
+      </table></div><datalist id="cfgFisOrgaos">${c.orgaos_projetos.map(o => `<option value="${esc(o)}">`).join('')}</datalist>`;
+    $('cfgFisEmail').value = c.email_lembrete || '';
+    $('cfgFisLembrete').innerHTML = c.lembrete_ativo
+      ? '✓ Ativo: todo dia às 7h o sistema confere as prestações físicas vencidas e, se houver, manda um e-mail (no dia seguinte ao vencimento e depois a cada 7 dias até ser entregue).'
+      : `⚠️ Ainda não ativado. <button class="btn-sec" type="button" id="cfgFisAtivar">Ativar lembrete diário</button>
+         <br>Se aparecer erro de autorização: abra o editor do Apps Script, escolha a função <b>instalarLembretePrestacaoFisica</b> e clique em ▶ Executar (uma vez só).`;
+    $('cfgFisTabela').querySelectorAll('[data-fis-rem]').forEach(b => b.addEventListener('click', () => {
+      const l = linhasCfgFisAtual(); l.splice(Number(b.dataset.fisRem), 1); renderCfgFisica(l);
+    }));
+    if ($('cfgFisAtivar')) $('cfgFisAtivar').addEventListener('click', async () => {
+      try { const r = await api('ativarLembreteFisica', {}); cfgFis.lembrete_ativo = true; renderCfgFisica(linhasCfgFisAtual()); msg('msgCfgFis', r.msg, 'ok'); }
+      catch (err) { msg('msgCfgFis', err.message); }
+    });
+  }
+  $('cfgFisAdd').addEventListener('click', () => { const l = linhasCfgFisAtual(); l.push({ orgao: '', frequencia: '' }); renderCfgFisica(l); });
+  $('cfgFisSalvar').addEventListener('click', async () => {
+    const todas = linhasCfgFisAtual().filter(x => x.orgao);
+    const tabela = todas.filter(x => x.frequencia), sem = todas.filter(x => !x.frequencia);
+    msg('msgCfgFis', 'Salvando…', 'ok');
+    try { cfgFis = await api('salvarConfigFisica', { tabela, email_lembrete: $('cfgFisEmail').value.trim() }); renderCfgFisica();
+      msg('msgCfgFis', 'Salvo ✓' + (sem.length ? ' · sem frequência (não salvos): ' + sem.map(x => x.orgao).join(', ') : ''), 'ok'); }
+    catch (err) { msg('msgCfgFis', err.message); }
+  });
 
   /** Lê no navegador os extratos que já estavam anexados (ex.: pela Prestação SIT) e grava as taxas. Um de cada vez. */
   let lendoPendExt = false;
