@@ -525,7 +525,7 @@
       <section class="painel">
         <div class="titulo-linha"><h2 style="font-size:16px" id="fisTitulo">Períodos</h2></div>
         <p class="dica" style="margin-top:0">Em cada período, anexe o <b>relatório</b> enviado ao órgão e o <b>print do e-mail de envio</b> (clique em Anexar ou arraste o arquivo para a célula) e clique em <b>Marcar como enviada</b>.
-          Cada célula aceita <b>vários arquivos</b>. Os períodos são contados a partir da <b>assinatura do termo</b> (data de celebração), e o vencimento é o <b>último dia útil</b> do período. Se passar do vencimento sem ser marcada como enviada, o sistema avisa por e-mail.</p>
+          Cada célula aceita <b>vários arquivos</b>. Os períodos são contados a partir do <b>início da vigência</b>, e o vencimento é o <b>último dia útil</b> do período. Se passar do vencimento sem ser marcada como enviada, o sistema avisa por e-mail.</p>
         <div class="msg" id="msgFis"></div>
         <div id="fisTabela"><div class="vazio">Carregando…</div></div>
       </section>
@@ -6913,7 +6913,7 @@ ${lanc.length ? `<table>
     $('fisAno').innerHTML = (d.anos || [d.ano]).map(a => `<option ${a === d.ano ? 'selected' : ''}>${a}</option>`).join('') +
       `<option value="todos" ${d.ano === 'todos' ? 'selected' : ''}>Toda a vigência</option>`;
     $('fisSub').innerHTML = `${esc(pr.nome_projeto)}${pr.orgao ? ' · órgão: ' + esc(pr.orgao) : ''}${pr.inicio_vigencia ? ` · vigência ${dataBr(pr.inicio_vigencia)} a ${dataBr(pr.fim_vigencia)}` : ''}` +
-      (pr.inicio_contagem ? `<br><small>Períodos contados a partir de <b>${dataBr(pr.inicio_contagem)}</b> (${pr.data_celebracao ? 'assinatura do termo' : 'início da vigência — preencha a data de celebração no projeto se for outra'})</small>` : '');
+      (pr.inicio_contagem ? `<br><small>Períodos contados a partir de <b>${dataBr(pr.inicio_contagem)}</b> (${pr.inicio_vigencia ? 'início da vigência' : 'data de celebração — preencha o início da vigência no projeto'})</small>` : '');
     if (!d.frequencia) {
       $('fisResumo').innerHTML = '';
       $('fisTitulo').textContent = 'Períodos';
@@ -6927,7 +6927,7 @@ ${lanc.length ? `<table>
     const t = d.totais;
     if (!pr.inicio_contagem) {
       $('fisResumo').innerHTML = ''; $('fisTitulo').textContent = 'Períodos';
-      $('fisTabela').innerHTML = '<div class="aviso">Preencha a <b>data de celebração</b> (assinatura do termo) ou o <b>início da vigência</b> nos dados do projeto: os períodos são contados a partir dela.</div>';
+      $('fisTabela').innerHTML = '<div class="aviso">Preencha o <b>início da vigência</b> nos dados do projeto: os períodos são contados a partir dele.</div>';
       return;
     }
     $('fisTitulo').textContent = `Prestação ${d.frequencia.toLowerCase()} · ${d.ano === 'todos' ? 'toda a vigência' : d.ano}`;
